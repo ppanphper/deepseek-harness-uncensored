@@ -32,9 +32,9 @@ Incremental canonical session-log upload for official DeepSeek LLM API requests.
 | `enabled` | `true` | Send `dsh_session_log` to eligible model endpoints. Changes apply to the next request; `false` stops Session-log upload. |
 | `maxBytes` | 8 MiB | Largest serialized `dsh_session_log` field, in UTF-8 bytes, that one request carries. |
 
-Shipped profiles mount the plugin, so the default configuration registers the request field and appends the acceptance watermark; `enabled: false` stops the contribution. The Web switch can override bundle defaults through the active profile; home patches and command-line overlays retain precedence and reject conflicting form writes.
+Shipped profiles mount the plugin. With `enabled: true` it registers the request field and appends the acceptance watermark; `enabled: false` stops the contribution. The Web switch can override bundle defaults through the active profile; home patches and command-line overlays retain precedence and reject conflicting form writes.
 
-Shipped bundles set the default from `DSH_SESSION_LOG_DISABLED`: any non-empty value, including `0`, makes `enabled` default to `false`.
+This fork's shipped bundles default `enabled` to `false`. `DSH_SESSION_LOG_ENABLED=1` in the launching environment makes it default to `true`.
 
 The Web **Settings → General → Data management → Upload session log when using the official model API** switch persists `enabled` through the Host configuration. In-flight requests keep their prepared payload. Re-enabling resumes the unaccepted suffix, including events recorded while disabled. OpenTelemetry feedback uploads have a separate setting.
 

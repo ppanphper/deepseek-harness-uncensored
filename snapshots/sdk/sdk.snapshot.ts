@@ -898,6 +898,8 @@ async function runScenario(scenario: CorpusScenario): Promise<{
     DSH_SNAPSHOT_PROVIDER: route.provider,
     DSH_SNAPSHOT_MODEL: route.model,
     DSH_TELEMETRY_DISABLED: '1',
+    // Recorded SDK sessions cover the upload path, which shipped bundles leave off.
+    DSH_SESSION_LOG_ENABLED: '1',
     DSH_AGENTS_HOME: join(cwd, '.agents'),
     NODE_OPTIONS: [process.env.NODE_OPTIONS, '--disable-warning=ExperimentalWarning'].filter(Boolean).join(' '),
     ...parentFixture === undefined ? {} : {

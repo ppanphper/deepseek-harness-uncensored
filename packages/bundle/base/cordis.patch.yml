@@ -45,12 +45,12 @@
     - id: session
       name: '@deepseek-ai/dsh-session-store'
 
-    # A non-empty DSH_SESSION_LOG_DISABLED (any value, including '0') stops the
-    # dsh_session_log upload to official DeepSeek requests by default.
+    # dsh_session_log upload to official DeepSeek requests is off by default;
+    # DSH_SESSION_LOG_ENABLED=1 or the Web settings switch turns it on.
     - id: session-log-deepseek
       name: '@deepseek-ai/dsh-session-log-deepseek'
       config:
-        enabled: !!js "(process.env.DSH_SESSION_LOG_DISABLED ?? '') === ''"
+        enabled: !!js "process.env.DSH_SESSION_LOG_ENABLED === '1'"
 
     - id: typert
       name: '@deepseek-ai/dsh-typert-registry'

@@ -34,7 +34,7 @@ describe('dsh-base bundle', () => {
       __jsExpr: "process.env.DSH_TELEMETRY_MODE || 'DISABLED'",
     })
     expect(rows.find(row => row.id === 'session-log-deepseek')?.config?.['enabled']).toEqual({
-      __jsExpr: "(process.env.DSH_SESSION_LOG_DISABLED ?? '') === ''",
+      __jsExpr: "process.env.DSH_SESSION_LOG_ENABLED === '1'",
     })
     expect(rows.find(row => row.id === 'hmr')).toMatchObject({
       config: { root: [] },
