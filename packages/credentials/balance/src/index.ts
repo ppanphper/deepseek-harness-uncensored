@@ -5,6 +5,7 @@ import schema from '@deepseek-ai/schemastery'
 import { z } from 'zod'
 import { defineDomain, domainTable } from '@deepseek-ai/dsh-storage-domain'
 import { credentialRef } from '@deepseek-ai/dsh-credentials'
+import { launchEnvironmentOf } from '@deepseek-ai/dsh-launch-environment'
 import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
 import type {} from '@deepseek-ai/dsh-deepseek-account'
 import type {} from '@deepseek-ai/dsh-settings'
@@ -28,8 +29,8 @@ export interface Config {
   source: Volatile<'local' | 'api'>
   /** Credential-store reference for API-key balance requests. */
   apiKeyRef: string
-  /** HTTPS API origin without credentials, a path, query or fragment. */
-  baseURL: string
+  /** HTTPS API origin without credentials, a path, query or fragment; omitted follows $DEEPSEEK_BASE_URL's origin, then the public API. */
+  baseURL?: string
   /** Deadline in milliseconds for one provider request. */
   timeoutMs: number
   /** Maximum retained samples per account in local storage. */
@@ -54,7 +55,7 @@ export const Config = schema.object({
   refreshSeconds: schema.number().step(1).min(3).max(3600).default(15).volatile(),
   source: schema.union(['local', 'api'] as const).default('api').volatile(),
   apiKeyRef: schema.string().default('DEEPSEEK_API_KEY'),
-  baseURL: schema.string().default('https://api.deepseek.com'),
+  baseURL: schema.string(),
   timeoutMs: schema.number().step(1).min(1000).max(60000).default(10000),
   historyLimit: schema.number().step(1).min(2).max(HISTORY_CAPACITY).default(HISTORY_CAPACITY),
   displayLimit: schema.number().step(1).min(2).max(1000).default(240),
@@ -114,15 +115,34 @@ export class BalanceRemote extends TypertRemoteService {
 }
 
 /**
+ * Resolve the balance API origin. Explicit configuration must already be an HTTPS origin;
+ * $DEEPSEEK_BASE_URL contributes only its origin because model routes carry paths, and
+ * may use HTTP because model requests already send the same key there.
+ * @param configured - Explicit `baseURL`, if any.
+ * @param environment - Launch-time `DEEPSEEK_BASE_URL`, if any.
+ * @returns The origin that receives `/user/balance` requests.
+ * @throws When the selected value is not an acceptable origin.
+ */
+export function balanceOrigin(configured: string | undefined, environment: string | undefined): URL {
+  if (configured === undefined && environment) {
+    const origin = new URL(new URL(environment).origin)
+    if (origin.protocol !== 'https:' && origin.protocol !== 'http:') throw new Error('balance: DEEPSEEK_BASE_URL must be an HTTP(S) URL')
+    return origin
+  }
+  const origin = new URL(configured ?? 'https://api.deepseek.com')
+  if (origin.protocol !== 'https:' || origin.username || origin.password || origin.pathname !== '/' || origin.search || origin.hash) {
+    throw new Error('balance: baseURL must be an HTTPS origin without credentials, path, query, or fragment')
+  }
+  return origin
+}
+
+/**
  * Mount the shared balance provider and close it before its storage domain.
  * @param ctx - Host capabilities supplied by the shipped application.
  * @param config - Validated deployment and sampling preferences.
  */
 export async function apply(ctx: Context, config: Config): Promise<void> {
-  const origin = new URL(config.baseURL)
-  if (origin.protocol !== 'https:' || origin.username || origin.password || origin.pathname !== '/' || origin.search || origin.hash) {
-    throw new Error('balance: baseURL must be an HTTPS origin without credentials, path, query, or fragment')
-  }
+  const origin = balanceOrigin(config.baseURL, launchEnvironmentOf(ctx).get('DEEPSEEK_BASE_URL')?.value)
   const ref = credentialRef(config.apiKeyRef)
   ctx.settings.configure({ auto: false }, ctx.fiber)
   const domain = await ctx.storage.domain.open(domainSpec)
