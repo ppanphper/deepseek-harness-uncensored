@@ -56,8 +56,9 @@ it.each(['desktop', 'web'])('limits collection and its shutdown to the Desktop l
   const lifetime = new AbortController()
   onTestFinished(() => { lifetime.abort() })
   const policy = analytics.watchPolicy(lifetime.signal)[Symbol.asyncIterator]()
-  expect(await policy.next()).toEqual({ value: true, done: false })
-  for (const enabled of [false, true]) {
+  // Desktop ships with collection off; the live switch still turns it on and off.
+  expect(await policy.next()).toEqual({ value: false, done: false })
+  for (const enabled of [true, false, true]) {
     const changed = policy.next()
     await ctx.loader.root.update(entries.map(row => row.id === 'product-analytics'
       ? { ...row, config: { ...row.config as Record<string, unknown>, enabled } } : row))
