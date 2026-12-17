@@ -34,6 +34,8 @@ Incremental canonical session-log upload for official DeepSeek LLM API requests.
 
 Shipped profiles mount the plugin, so the default configuration registers the request field and appends the acceptance watermark; `enabled: false` stops the contribution. The Web switch can override bundle defaults through the active profile; home patches and command-line overlays retain precedence and reject conflicting form writes.
 
+Shipped bundles set the default from `DSH_SESSION_LOG_DISABLED`: any non-empty value, including `0`, makes `enabled` default to `false`.
+
 The Web **Settings → General → Data management → Upload session log when using the official model API** switch persists `enabled` through the Host configuration. In-flight requests keep their prepared payload. Re-enabling resumes the unaccepted suffix, including events recorded while disabled. OpenTelemetry feedback uploads have a separate setting.
 
 By default, only `deepseek.com` and its subdomains qualify. To allow additional model hosts, set `DSH_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS` in the launching process environment, for example `DSH_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS='gateway.example;models.example' dsh web`. Each semicolon-separated entry matches one exact hostname on any port. Use bare DNS names, IPv4 addresses, or bracketed IPv6 addresses. The plugin ignores surrounding whitespace and empty entries, normalizes names as URL hostnames, and rejects an invalid list at startup. A non-empty list produces one startup warning naming the allowed hosts. The upload switch and request exclusions still apply. Unset the variable and restart DSH to restore the default.
