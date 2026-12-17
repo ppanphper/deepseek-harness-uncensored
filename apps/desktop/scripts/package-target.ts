@@ -433,7 +433,8 @@ async function main(): Promise<void> {
     run.finish(success)
   }
   if (success && target.platform === 'darwin' && !invocation.directory && !invocation.prepareOnly) {
-    const paths = desktopTargetBuildPaths(target.name, environment)
+    // The run directory variable is restored above, but unsigned DMGs live under this run's directory.
+    const paths = desktopTargetBuildPaths(target.name, { ...environment, DSH_DESKTOP_PACKAGING_RUN_DIR: run.directory })
     const output = desktopArtifactOutput(paths, invocation)
     const filename = `deepseek-harness-uncensored-${displayProductVersion(buildVersion)}-mac-${target.arch}${output.suffix}.dmg`
     console.log(`DMG: ${join(output.directory, filename)}`)
