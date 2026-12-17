@@ -8,7 +8,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-DSHU publishes reviewed installers and update files to [GitHub Releases](https://github.com/Water-Run/deepseek-harness-uncensored/releases). A [local build](../../packaging/README.md) leaves the artifacts on the build machine. Follow the [distribution procedure](../README.md#distribution) to collect, verify and publish them.
+DSHU publishes reviewed installers and update files to [GitHub Releases](https://github.com/ppanphper/deepseek-harness-uncensored/releases). A [local build](../../packaging/README.md) leaves the artifacts on the build machine. Follow the [distribution procedure](../README.md#distribution) to collect, verify and publish them.
 
 ## Upstream workflows
 

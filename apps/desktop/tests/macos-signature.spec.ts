@@ -90,7 +90,7 @@ describe('desktop macOS release signature', () => {
       },
       publish: [{
         provider: 'generic',
-        url: 'https://github.com/Water-Run/deepseek-harness-uncensored/releases/latest/download/',
+        url: 'https://github.com/ppanphper/deepseek-harness-uncensored/releases/latest/download/',
         channel: 'latest',
       }],
     })
@@ -153,7 +153,7 @@ describe('desktop macOS release signature', () => {
     expect(config).toMatchObject({ win: { forceCodeSigning: false, signtoolOptions: { sign: undefined } } })
     // Every shipped package carries the public feed, so an unsigned build still updates itself.
     expect(config.publish).toEqual([{ provider: 'generic', channel: 'latest',
-      url: 'https://github.com/Water-Run/deepseek-harness-uncensored/releases/latest/download/' }])
+      url: 'https://github.com/ppanphper/deepseek-harness-uncensored/releases/latest/download/' }])
   })
 
   it.each(['arm64', 'x64'])('builds local macOS %s DMGs without release credentials while sealing the public feed', async (arch) => {
@@ -171,7 +171,7 @@ describe('desktop macOS release signature', () => {
     expect(config.mac).toMatchObject({ identity: '-', forceCodeSigning: false, notarize: false, target: ['dmg', 'zip'] })
     expect(config.dmg).toMatchObject({ sign: false, writeUpdateInfo: false })
     expect(config.publish).toEqual([{ provider: 'generic', channel: 'latest',
-      url: 'https://github.com/Water-Run/deepseek-harness-uncensored/releases/latest/download/' }])
+      url: 'https://github.com/ppanphper/deepseek-harness-uncensored/releases/latest/download/' }])
     expect(config.extraMetadata).not.toHaveProperty('dshMandatoryUpdatePolicy')
     await expect(config.afterSign({ electronPlatformName: 'darwin' } as Parameters<typeof config.afterSign>[0])).resolves.toBeUndefined()
     expect(config.artifactBuildCompleted({ file: '/tmp/local-unsigned.dmg' })).toBeUndefined()

@@ -33,7 +33,7 @@ async function fixture(arch: 'arm64' | 'x64' = 'arm64') {
   await mkdir(join(appPath, 'Contents', 'Resources'), { recursive: true })
   await writeFile(join(appPath, 'payload'), 'signed content')
   await writeMacOSAppUpdateConfig(join(appPath, 'Contents', 'Resources'), {
-    publicUrl: 'https://github.com/Water-Run/deepseek-harness-uncensored/releases/latest/download/', channel: 'latest',
+    publicUrl: 'https://github.com/ppanphper/deepseek-harness-uncensored/releases/latest/download/', channel: 'latest',
   }, 'deepseek-harness-uncensored-updater')
   const version = '1.2.3-alpha.1'
   const base = `deepseek-harness-uncensored-${version}-mac-${arch}`
@@ -107,7 +107,7 @@ describe('parallel macOS artifacts', () => {
         .toEqual({ payload: 'signed content', appTicket: false })
       expect(await readFile(join(f.appPath, 'ticket'), 'utf8')).toBe('accepted')
       expect(await readFile(join(f.appPath, 'Contents', 'Resources', 'app-update.yml'), 'utf8'))
-        .toContain('https://github.com/Water-Run/deepseek-harness-uncensored/releases/latest/download/')
+        .toContain('https://github.com/ppanphper/deepseek-harness-uncensored/releases/latest/download/')
       expect((await readdir(f.root)).sort()).toEqual(['artifacts'])
       expect(f.apple.verifySignature).toHaveBeenCalledTimes(4)
       expect(f.apple.verifyNotarization).toHaveBeenCalledTimes(1)

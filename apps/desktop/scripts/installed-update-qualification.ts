@@ -31,7 +31,7 @@ export interface InstalledUpdateRun {
 
 function qualificationDestination(id: string): { releaseTag: string; feedBaseUrl: string } {
   const releaseTag = `dshu-qualification-${id}`
-  return { releaseTag, feedBaseUrl: `https://github.com/Water-Run/deepseek-harness-uncensored/releases/download/${releaseTag}/` }
+  return { releaseTag, feedBaseUrl: `https://github.com/ppanphper/deepseek-harness-uncensored/releases/download/${releaseTag}/` }
 }
 
 /**

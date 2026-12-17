@@ -30,7 +30,7 @@ it('selects a native Linux x64 target with independent outputs and product ident
   expect(config.rpm.afterRemove).toMatch(/scripts[\\/]linux-after-remove\.sh$/u)
   expect(config.rpm.fpm).toEqual(['--rpm-posttrans', expect.stringMatching(/scripts[\\/]linux-rpm-posttrans\.sh$/u)])
   expect(config.protocols).toEqual([{ name: 'DeepSeek Harness Uncensored', schemes: ['dshu'] }])
-  expect(config.publish).toEqual([{ provider: 'generic', url: 'https://github.com/Water-Run/deepseek-harness-uncensored/releases/latest/download/', channel: 'latest' }])
+  expect(config.publish).toEqual([{ provider: 'generic', url: 'https://github.com/ppanphper/deepseek-harness-uncensored/releases/latest/download/', channel: 'latest' }])
   // The Linux Host runs on the bundled Node, which reads plain files rather than the archive.
   expect(config.asarUnpack).toContain('**/dsh/**/*')
 })

@@ -5,7 +5,7 @@ import { load } from 'js-yaml'
 
 /** Supported public update providers for this repository. */
 export type ForkUpdateSource =
-  | { provider: 'github'; owner: 'Water-Run'; repo: 'deepseek-harness-uncensored' }
+  | { provider: 'github'; owner: 'ppanphper'; repo: 'deepseek-harness-uncensored' }
   | { provider: 'generic'; url: string; useMultipleRangeRequest: false }
 
 // The Windows packager escapes literal separators and spaces in the certificate attributes.
@@ -41,18 +41,18 @@ export async function readInstalledUpdateSource(resourcesDirectory = process.res
  */
 export function forkUpdateSource(value: unknown): ForkUpdateSource {
   if (typeof value !== 'object' || value === null || !('provider' in value)) throw new Error('desktop update: invalid update source')
-  if (value.provider === 'github' && 'owner' in value && value.owner === 'Water-Run'
+  if (value.provider === 'github' && 'owner' in value && value.owner === 'ppanphper'
     && 'repo' in value && value.repo === 'deepseek-harness-uncensored'
     && (!('host' in value) || value.host === 'github.com')
     && (!('protocol' in value) || value.protocol === 'https')
     && (!('private' in value) || value.private !== true)) {
-    return { provider: 'github', owner: 'Water-Run', repo: 'deepseek-harness-uncensored' }
+    return { provider: 'github', owner: 'ppanphper', repo: 'deepseek-harness-uncensored' }
   }
   if (value.provider === 'generic' && 'url' in value && typeof value.url === 'string') {
     const url = new URL(value.url)
     if (url.protocol === 'https:' && url.hostname === 'github.com' && url.port === ''
       && url.username === '' && url.password === '' && url.search === '' && url.hash === ''
-      && /^\/Water-Run\/deepseek-harness-uncensored\/releases\/(?:latest\/download|download\/[^/]+)\/?$/u.test(url.pathname)) {
+      && /^\/ppanphper\/deepseek-harness-uncensored\/releases\/(?:latest\/download|download\/[^/]+)\/?$/u.test(url.pathname)) {
       // GitHub's release asset CDN accepts single ranges and rejects multipart requests.
       return { provider: 'generic', url: url.href, useMultipleRangeRequest: false }
     }

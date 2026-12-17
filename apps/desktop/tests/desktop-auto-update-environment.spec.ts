@@ -11,7 +11,7 @@ it.each([
   expect(resolveDesktopAutoUpdateTarget(platform, arch)).toBe(target)
   expect(desktopBuildRecordFilename(target)).toBe(`${target}-release.json`)
   expect(uncensoredUpdateConfig(platform, arch)).toEqual({ environment: 'github', channel: 'latest', target,
-    publicUrl: 'https://github.com/Water-Run/deepseek-harness-uncensored/releases/latest/download/' })
+    publicUrl: 'https://github.com/ppanphper/deepseek-harness-uncensored/releases/latest/download/' })
 })
 
 it('retains policy selection without resolving storage credentials or origins', () => {

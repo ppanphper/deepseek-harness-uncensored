@@ -10,6 +10,6 @@ import { resolveDesktopAutoUpdateTarget } from './desktop-auto-update-environmen
 export function uncensoredUpdateConfig(platform, arch) {
   return {
     environment: 'github', channel: 'latest', target: resolveDesktopAutoUpdateTarget(platform, arch),
-    publicUrl: 'https://github.com/Water-Run/deepseek-harness-uncensored/releases/latest/download/',
+    publicUrl: 'https://github.com/ppanphper/deepseek-harness-uncensored/releases/latest/download/',
   }
 }

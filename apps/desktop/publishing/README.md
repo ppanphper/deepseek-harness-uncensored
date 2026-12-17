@@ -8,7 +8,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-DSHU uses [its own GitHub Releases](https://github.com/Water-Run/deepseek-harness-uncensored/releases). Building an installer neither uploads files nor creates a release tag. The DSHU product version is independent of the embedded DSH engine version.
+DSHU uses [its own GitHub Releases](https://github.com/ppanphper/deepseek-harness-uncensored/releases). Building an installer neither uploads files nor creates a release tag. The DSHU product version is independent of the embedded DSH engine version.
 
 ## Distribution
 

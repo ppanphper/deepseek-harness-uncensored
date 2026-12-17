@@ -47,7 +47,7 @@ describe('installed-update qualification materials', () => {
       expect(first.schemaVersion).toBe(2)
       expect(first.environment).toBe('test')
       expect(first.releaseTag).toBe(`dshu-qualification-${first.id}`)
-      expect(first.feedBaseUrl).toBe(`https://github.com/Water-Run/deepseek-harness-uncensored/releases/download/${first.releaseTag}/`)
+      expect(first.feedBaseUrl).toBe(`https://github.com/ppanphper/deepseek-harness-uncensored/releases/download/${first.releaseTag}/`)
       expect(JSON.parse(await readFile(join(first.root, 'run.json'), 'utf8'))).toEqual(first)
       expect(await readdir(first.root)).toEqual(['run.json'])
     })

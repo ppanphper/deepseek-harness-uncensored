@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { assertForkReleaseUrl, classifyReleases, FORK_RELEASES_URL, loadForkRelease } from '../src/client/release-status.ts'
 
-const release = (version: string, prerelease = false) => ({ version, prerelease, url: `https://github.com/Water-Run/deepseek-harness-uncensored/releases/tag/${version}` })
+const release = (version: string, prerelease = false) => ({ version, prerelease, url: `https://github.com/ppanphper/deepseek-harness-uncensored/releases/tag/${version}` })
 afterEach(() => { vi.useRealTimers() })
 
 it('rejects official and object-storage update hosts', () => {
@@ -78,9 +78,9 @@ it('never retries a rate-limited request automatically', async () => {
 })
 
 it.each([
-  'http://api.github.com/repos/Water-Run/deepseek-harness-uncensored/releases',
-  'https://api.github.com/repos/Water-Run/deepseek-harness-uncensored/releases-other',
-  'https://user:pass@api.github.com/repos/Water-Run/deepseek-harness-uncensored/releases',
+  'http://api.github.com/repos/ppanphper/deepseek-harness-uncensored/releases',
+  'https://api.github.com/repos/ppanphper/deepseek-harness-uncensored/releases-other',
+  'https://user:pass@api.github.com/repos/ppanphper/deepseek-harness-uncensored/releases',
 ])('rejects a changed API destination %s', (url) => { expect(() => { assertForkReleaseUrl(url) }).toThrow() })
 
 it('validates release links and does not call a truncated release list current', async () => {

@@ -72,7 +72,7 @@ function fixture(
   const beforeRestart = vi.fn(async () => true)
   const downloadResult = vi.fn()
   const readSource = vi.fn(async () => feedUrl === undefined
-    ? { provider: 'github', owner: 'Water-Run', repo: 'deepseek-harness-uncensored' }
+    ? { provider: 'github', owner: 'ppanphper', repo: 'deepseek-harness-uncensored' }
     : { provider: 'generic', url: feedUrl })
   const states: DesktopUpdateState[] = []
   Object.assign(events, {
@@ -390,7 +390,7 @@ it('retires a pending configuration read without another request or error from t
   try {
     await vi.waitFor(() => { expect(f.coordinator.revision).toBe(revision + 1) })
   } finally {
-    configuration.resolve({ provider: 'github', owner: 'Water-Run', repo: 'deepseek-harness-uncensored' })
+    configuration.resolve({ provider: 'github', owner: 'ppanphper', repo: 'deepseek-harness-uncensored' })
     await Promise.all([checking, switching])
   }
 

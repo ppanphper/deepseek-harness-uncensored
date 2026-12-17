@@ -8,7 +8,7 @@ description: "DSHU 发行目标及原官方发布工具停用后的迁移说明�
 
 ## 概要
 
-DSHU 使用[自己的 GitHub Releases](https://github.com/Water-Run/deepseek-harness-uncensored/releases)。构建安装包不会上传文件或创建发行标签。DSHU 产品版本与内嵌 DSH 引擎版本独立。
+DSHU 使用[自己的 GitHub Releases](https://github.com/ppanphper/deepseek-harness-uncensored/releases)。构建安装包不会上传文件或创建发行标签。DSHU 产品版本与内嵌 DSH 引擎版本独立。
 
 <a id="distribution"></a>
 

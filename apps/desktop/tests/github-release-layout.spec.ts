@@ -66,7 +66,7 @@ async function installerFixture() {
   const draft = '## 从旧版升级\r\n\r\n沿用原来的安装格式。  \r\n安装后从「关于」核对版本。'
   await writeFile(join(source, 'release draft.md'), '\uFEFF' + draft + '\r\n')
   await stageGithubRelease(source, out, false, join(source, 'release draft.md'))
-  const base = 'https://github.com/Water-Run/deepseek-harness-uncensored/releases/download/v' + version + '/'
+  const base = 'https://github.com/ppanphper/deepseek-harness-uncensored/releases/download/v' + version + '/'
   const assets = manifest.artifacts.map(file => ({
     name: file.name, size: file.bytes, state: 'uploaded', digest: 'sha256:' + file.sha256, browser_download_url: base + file.name,
   }))
@@ -134,7 +134,7 @@ it('reads the latest release metadata and verifies each platform installer from 
   const client = createClient({ provider: 'custom', updateProvider: GithubInstallerProvider }, updater,
     { isUseMultipleRangeRequest: true, executor, platform })
   const resolved = client.resolveFiles(await client.getLatestVersion())
-  expect(requested).toEqual(['api.github.com/repos/Water-Run/deepseek-harness-uncensored/releases/latest'])
+  expect(requested).toEqual(['api.github.com/repos/ppanphper/deepseek-harness-uncensored/releases/latest'])
   expect(resolved[0]?.url.href).toBe(base + name(platform === 'darwin' ? 'mac-arm64.dmg' : 'win-x64.exe'))
   expect(client.isUseMultipleRangeRequest).toBe(false)
   const check = (change: object) => installerUpdateInfo({ ...release, ...change }, '2026.1123.0', 'win32', 'x64')
@@ -177,7 +177,7 @@ it('stages twelve release files without substituting labels for their names', as
   expect(notes.match(/\/releases\/download\//gu)).toHaveLength(5)
   expect(notes).not.toMatch(/\.zip|\.yml/u)
   expect(notes).not.toContain('应用内检查更新')
-  const base = 'https://github.com/Water-Run/deepseek-harness-uncensored/releases/download/v' + version + '/'
+  const base = 'https://github.com/ppanphper/deepseek-harness-uncensored/releases/download/v' + version + '/'
   const assets = [...manifest.artifacts, ...manifest.auxiliary, ...manifest.feeds].map(file => ({
     name: file.name, size: file.bytes, state: 'uploaded', digest: 'sha256:' + file.sha256, browser_download_url: base + file.name,
   }))
@@ -246,7 +246,7 @@ it('resolves the bridge after an old installation selects the public channel', a
     if (address === null || typeof address === 'string') throw new Error('Missing release fixture port')
     const readAsset = async (url: URL) => {
       expect(url.origin).toBe('https://github.com')
-      const path = url.pathname.slice('/Water-Run/deepseek-harness-uncensored'.length)
+      const path = url.pathname.slice('/ppanphper/deepseek-harness-uncensored'.length)
       const response = await fetch(new URL(path, `http://127.0.0.1:${address.port}`))
       if (!response.ok) throw new Error(`HTTP ${response.status}`)
       return response
@@ -257,7 +257,7 @@ it('resolves the bridge after an old installation selects the public channel', a
       process.env.TEST_UPDATER_ARCH = arch
       const { channel: packagedChannel, publicUrl: base } = uncensoredUpdateConfig(platform, arch)
       expect(packagedChannel).toBe('latest')
-      expect(base).toBe('https://github.com/Water-Run/deepseek-harness-uncensored/releases/latest/download/')
+      expect(base).toBe('https://github.com/ppanphper/deepseek-harness-uncensored/releases/latest/download/')
       for (const channel of ['nightly', 'latest']) {
         // Keep the release provider's URL selection and exercise both index and payload requests on loopback.
         const client = Object.create(GenericProvider.prototype) as InstanceType<typeof GenericProvider>
@@ -294,7 +294,7 @@ it('resolves an update from the published feed when the API is rate limited', as
   const sha512 = 'A'.repeat(85) + 'Q=='
   const feed = {
     version: '2026.12.01.0',
-    files: [{ url: 'https://github.com/Water-Run/deepseek-harness-uncensored/releases/download/v2026.12.01.0/DSHU-2026.12.01.0-win-x64.exe', sha512, size: 1024 }],
+    files: [{ url: 'https://github.com/ppanphper/deepseek-harness-uncensored/releases/download/v2026.12.01.0/DSHU-2026.12.01.0-win-x64.exe', sha512, size: 1024 }],
   }
   const info = feedUpdateInfo(feed, '2026.11.30.0', 'win32', 'x64')
   expect(info?.version).toBe('2026.1201.0')
@@ -314,7 +314,7 @@ it('resolves the actual staged indexes and keeps both Linux x64 packages', async
     if (platform === 'darwin') {
       expect(info).toBeUndefined()
     } else {
-      const base = 'https://github.com/Water-Run/deepseek-harness-uncensored/releases/download/v' + version + '/'
+      const base = 'https://github.com/ppanphper/deepseek-harness-uncensored/releases/download/v' + version + '/'
       expect(info?.files.map(file => file.url)).toEqual(matrix[index].map(suffix => base + name(suffix)))
     }
   }
@@ -326,7 +326,7 @@ it('rejects foreign hosts, mismatched tags, duplicate files and unrecognized pat
   const read = (files: typeof file[]) => feedUpdateInfo({ version: '2026.1124.0', files }, '2026.1123.0', 'win32', 'x64')
   for (const url of [
     'https://example.org/releases/download/v' + version + '/' + installer,
-    'https://github.com/Water-Run/deepseek-harness-uncensored/releases/download/v2026.11.23.0/' + installer,
+    'https://github.com/ppanphper/deepseek-harness-uncensored/releases/download/v2026.11.23.0/' + installer,
     '../' + installer, installer + '?source=other',
   ]) expect(() => read([{ ...file, url }])).toThrow('no matching installer')
   expect(() => read([file, file])).toThrow('unexpected release feed file count')
@@ -335,7 +335,7 @@ it('rejects foreign hosts, mismatched tags, duplicate files and unrecognized pat
 it('reports no update when the feed is not newer than the installed build', () => {
   const feed = {
     version: '2026.11.30.0',
-    files: [{ url: 'https://github.com/Water-Run/deepseek-harness-uncensored/releases/download/v2026.11.30.0/DSHU-2026.11.30.0-win-x64.exe', sha512: 'A'.repeat(85) + 'Q==', size: 1024 }],
+    files: [{ url: 'https://github.com/ppanphper/deepseek-harness-uncensored/releases/download/v2026.11.30.0/DSHU-2026.11.30.0-win-x64.exe', sha512: 'A'.repeat(85) + 'Q==', size: 1024 }],
   }
   expect(feedUpdateInfo(feed, '2026.11.30.0', 'win32', 'x64')?.files).toEqual([])
 })

@@ -7,7 +7,7 @@ import { load } from 'js-yaml'
 import { gt } from 'semver'
 import { z } from 'zod'
 
-const repository = 'Water-Run/deepseek-harness-uncensored'
+const repository = 'ppanphper/deepseek-harness-uncensored'
 const releaseSchema = z.object({
   tag_name: z.string(), published_at: z.iso.datetime(), draft: z.literal(false), prerelease: z.literal(false),
   body: z.string().nullable(), assets: z.array(z.object({

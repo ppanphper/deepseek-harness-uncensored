@@ -48,7 +48,7 @@ it.each(['arm64', 'x64'] as const)('uses the fork feed for a calendar revision o
     APPLE_KEYCHAIN_PROFILE: 'channel-test',
   }, 'darwin', arch)
   expect(config.extraMetadata).toMatchObject({ version, dshDesktopUpdateChannel: 'latest' })
-  expect(config.publish).toEqual([{ provider: 'generic', url: 'https://github.com/Water-Run/deepseek-harness-uncensored/releases/latest/download/', channel: 'latest' }])
+  expect(config.publish).toEqual([{ provider: 'generic', url: 'https://github.com/ppanphper/deepseek-harness-uncensored/releases/latest/download/', channel: 'latest' }])
 })
 
 it('accepts a calendar revision in an unsigned Windows x64 configuration', () => {
@@ -63,7 +63,7 @@ it('accepts a calendar revision in an unsigned Windows x64 configuration', () =>
   }, 'win32', 'x64')
   expect(config.extraMetadata).toMatchObject({ version, dshDesktopUpdateChannel: 'latest' })
   // An unsigned package still ships the feed; it simply declares no Windows publisher.
-  expect(config.publish).toEqual([{ provider: 'generic', url: 'https://github.com/Water-Run/deepseek-harness-uncensored/releases/latest/download/', channel: 'latest' }])
+  expect(config.publish).toEqual([{ provider: 'generic', url: 'https://github.com/ppanphper/deepseek-harness-uncensored/releases/latest/download/', channel: 'latest' }])
 })
 
 it('requires an assigned daily sequence for calendar CI retries and supports public manual versions', () => {

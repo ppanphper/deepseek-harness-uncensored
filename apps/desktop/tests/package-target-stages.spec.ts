@@ -262,7 +262,7 @@ it('requires one signing preflight before building, then records only the comple
   expect(recordPackagingEvent).toHaveBeenCalledWith(run.directory, { type: 'electron-cleanup', directory: staging, status: 'removed' })
   expect(vi.mocked(removeOwnedDirectory).mock.invocationCallOrder[0]).toBeGreaterThan(run.run.mock.invocationCallOrder.at(-1)!)
   const record = JSON.parse(vi.mocked(writeFileSync).mock.calls[0]![1] as string) as { publicUrl: string }
-  expect(record.publicUrl).toBe('https://github.com/Water-Run/deepseek-harness-uncensored/releases/latest/download/')
+  expect(record.publicUrl).toBe('https://github.com/ppanphper/deepseek-harness-uncensored/releases/latest/download/')
 })
 
 it('initializes shared storage only after acquiring the preflight stage lock', async () => {

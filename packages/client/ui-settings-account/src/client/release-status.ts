@@ -28,7 +28,7 @@ export interface ReleaseNotice {
 }
 
 const FORK_RELEASE_HOST = 'api.github.com'
-const FORK_RELEASE_PATH = '/repos/Water-Run/deepseek-harness-uncensored/releases'
+const FORK_RELEASE_PATH = '/repos/ppanphper/deepseek-harness-uncensored/releases'
 
 /** Releases API for this repository. No other host is an update source. */
 export const FORK_RELEASES_URL = `https://${FORK_RELEASE_HOST}${FORK_RELEASE_PATH}?per_page=100`
@@ -144,7 +144,7 @@ export async function loadForkRelease(
         if (typeof record.tag_name !== 'string' || typeof record.html_url !== 'string' || typeof record.prerelease !== 'boolean') return { phase: 'failed', message: 'invalid-body' }
         const url = new URL(record.html_url)
         if (url.origin !== 'https://github.com' || url.username !== '' || url.password !== ''
-        || !url.pathname.startsWith('/Water-Run/deepseek-harness-uncensored/releases/tag/')) return { phase: 'failed', message: 'invalid-release-link' }
+        || !url.pathname.startsWith('/ppanphper/deepseek-harness-uncensored/releases/tag/')) return { phase: 'failed', message: 'invalid-release-link' }
         releases.push({ version: record.tag_name, prerelease: record.prerelease, url: record.html_url })
       }
       const link = response.headers.get('link') ?? ''

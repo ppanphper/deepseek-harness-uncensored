@@ -8,7 +8,7 @@ description: "DSHU 桌面版的发布方式及仓库保留的上游工作流。"
 
 ## 概述
 
-DSHU 通过 [GitHub Releases](https://github.com/Water-Run/deepseek-harness-uncensored/releases) 发布已验收的安装包和更新文件。[本地构建](../../packaging/README.zh.md)将产物保留在打包机上。收集、核验和发布步骤见[分发流程](../README.zh.md#distribution)。
+DSHU 通过 [GitHub Releases](https://github.com/ppanphper/deepseek-harness-uncensored/releases) 发布已验收的安装包和更新文件。[本地构建](../../packaging/README.zh.md)将产物保留在打包机上。收集、核验和发布步骤见[分发流程](../README.zh.md#distribution)。
 
 ## 上游工作流
 

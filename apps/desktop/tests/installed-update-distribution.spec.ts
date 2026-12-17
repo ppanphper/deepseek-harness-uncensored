@@ -40,7 +40,7 @@ describe('qualification distribution file planning', () => {
       expect(old!.releaseTag).toBe(next!.releaseTag)
       expect(old!.binaries.map(file => file.name)).not.toEqual(next!.binaries.map(file => file.name))
       expect(next!.binaries).toHaveLength(2)
-      const base = `https://github.com/Water-Run/deepseek-harness-uncensored/releases/download/${next!.releaseTag}/`
+      const base = `https://github.com/ppanphper/deepseek-harness-uncensored/releases/download/${next!.releaseTag}/`
       expect(next!.binaries.map(file => file.url)).toEqual(next!.binaries.map(file => base + file.name))
       expect(next!.feed.url).toBe(base + 'nightly.yml')
       expect(next!.feed.contents).toBe(await readFile(join(next!.binaries[0]!.path, '..', 'nightly.yml'), 'utf8'))
