@@ -35,7 +35,7 @@ provider 按当前界面语言生成引导和恢复文案，不支持的语言�
 
 首次调用 `getAccessibilityTree({ showDiff: true })` 返回带编号的应用或窗口树。按顺序应用后续差分即可复原当前可见树。`~ID` 更新行内容，`+ID` 插入节点，`>ID` 移动整棵子树并保留编号。位置紧跟节点编号，例如 `7^3` 将 7 放到父节点 3 的首位，`7>4` 将 7 放到兄弟节点 4 之后，`^root` 表示放到所有根节点的首位。连续插入共用一个起点。没有位置标记的 `+ID` 依缩进放到刚新增父节点的首位，或紧跟本段同一深度最近新增的兄弟节点。末尾的编号区间列全删除项。焦点或选中文本以本次摘要为准，没有摘要时清除上一次摘要。操作控件使用当前快照中的可操作编号。省略参数或传 `false` 返回完整树，并对已开始的编号序列重新编号。读取不完整、失败、读取选项不一致或树的附注改变时，需要重新建立基准。
 
-本包是仅限 macOS 的可选依赖。本地开发时运行 `pnpm --dir packages/computer-use/cua-macos run build:native`，在 `native/bin` 下生成临时签名应用及 `current.json`。正式打包需要指定 `--identity "Developer ID Application: <name> (<team>)"` 并完成公证，参见[原生构建与服务](native/README.zh.md#build-and-service)。安装版保留分发时的签名。位于 Electron `app.asar` 归档内的包从同级的 `app.asar.unpacked` 目录读取应用，该目录由 Desktop 安装包提供；已安装包缺少应用时，准备阶段报错并给出预期目录。源码准备需要 Apple Command Line Tools 提供的 Swift 和 Python 3。
+本包是仅限 macOS 的可选依赖。本地开发时运行 `pnpm --dir packages/computer-use/cua-macos run build:native`，在 `native/bin` 下生成 ad-hoc 签名应用及 `current.json`；未签名 Desktop 打包会为目标架构运行同一构建并随包提供该 helper。签名正式打包需要指定 `--identity "Developer ID Application: <name> (<team>)"` 并完成公证，参见[原生构建与服务](native/README.zh.md#build-and-service)。安装版保留分发时的签名。位于 Electron `app.asar` 归档内的包从同级的 `app.asar.unpacked` 目录读取应用，该目录由 Desktop 安装包提供；已安装包缺少应用时，准备阶段报错并给出预期目录。源码准备需要 Apple Command Line Tools 提供的 Swift 和 Python 3。
 
 从仓库运行 Web 时，在插件页开启 [Computer Use](../cua/README.zh.md)。首次启用会在 macOS 14 及以上准备本机组件。现有 Web profile 保持选中时，后续构建继续检查更新。未开启的 profile 不准备原生组件。也可以显式加载源码覆盖层：
 
@@ -60,7 +60,7 @@ pnpm dsh headless --patch packages/computer-use/cua-macos/examples/macos.cordis.
 | 字段 | 默认值 | 含义 |
 | --- | --- | --- |
 | `agentPreset` | `ptc` | 为该 preset 提供原始 `cua`，并在[程序工具所需服务](../cua/README.zh.md#use-this-package)可用时为其他 Agent（无论是否组合 preset）提供 `cua_run_code`；`false` 表示全局注册原始 `cua`。 |
-| `offerSkill` | `false` | 挂载了 skill 注册表时注册 [`computer-use` skill](../cua/README.zh.md#computer-use-skill-switch)。 |
+| `offerSkill` | `true` | 挂载了 skill 注册表时注册 [`computer-use` skill](../cua/README.zh.md#computer-use-skill-switch)。 |
 | `standaloneRunCode.runtime` / `standaloneRunCode.executor` | 共享 Node / PTC 上限 | 专用 CUA 运行时的资源、启动和嵌套调用设置；参见 [CUA](../cua/README.zh.md)。 |
 | `screenshotTarget` | 未设置 | 截图使用的固定 `{ longEdge, maxBytes }` 请求图片目标。未设置时按 Agent 的模型路由解析，该路由未声明图片输入时拒绝截图。 |
 | `allowedApps` | `[]` | 旧路径和签名许可，只导入 profile 存储一次供撤销，不授予新 Bundle ID 身份访问权限。 |

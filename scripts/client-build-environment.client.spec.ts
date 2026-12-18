@@ -24,11 +24,11 @@ const COMMIT_HASH = '0123456789abcdef0123456789abcdef01234567'
 /** Complete `product.json` purge record required by the fork build environment. */
 const PURGE_FIXTURE = {
   repository: 'https://github.com/kingcharleslzy-ai/dsh-purge',
-  tag: 'v1.8.8',
-  version: '1.8.8',
+  tag: 'v1.8.11',
+  version: '1.8.11',
   commit: COMMIT_HASH,
   commitTime: '2026-10-22T00:00:00Z',
-  artifact: { name: 'dsh-purge-community-1.8.8.tgz', sha256: 'ef1db96d038cd938a9c9f1ff7489d0bcc4cb73c9f4a2d463e216f933ea1c6eca' },
+  artifact: { name: 'dsh-purge-community-1.8.11.tgz', sha256: '5a6720ec99dec6ceca09c6fa145689fbd94d3b2f0fde1f65d88d2a1b4d1d9b83' },
 }
 const PROBE_KEY = `process.env.${PROBE_NAME}`
 const originalProbe = process.env[PROBE_NAME]
@@ -113,7 +113,7 @@ describe('client build environment', () => {
     const root = repositoryFixture()
     const seep = {
       repository: 'https://github.com/angusdevgo/Seep-Reverse-Lab', commit: COMMIT_HASH,
-      commitTime: '2026-12-07T12:46:19.000Z', knowledgeBaseArticles: 294, softseepNotes: 10, exeReverseReferences: 39,
+      commitTime: '2026-12-07T12:46:19.000Z', knowledgeBaseArticles: 294, softseepNotes: 10, exeReverseReferences: 41,
     }
     write(join(root, 'product.json'), JSON.stringify({ version: '0.1.0', upstreamVersion: '1.2.3', seep }))
     write(join(root, 'apps/desktop/package.json'), JSON.stringify({ version: '0.1.0' }))
@@ -121,7 +121,7 @@ describe('client build environment', () => {
     expect(officialClientBuildEnvironment(root)).toMatchObject({
       DSH_CLIENT_SEEP_COMMIT: COMMIT_HASH, DSH_CLIENT_SEEP_DATE: seep.commitTime,
       DSH_CLIENT_SEEP_REPOSITORY: seep.repository, DSH_CLIENT_SEEP_ARTICLES: '294',
-      DSH_CLIENT_SEEP_NOTES: '10', DSH_CLIENT_SEEP_REFERENCES: '39',
+      DSH_CLIENT_SEEP_NOTES: '10', DSH_CLIENT_SEEP_REFERENCES: '41',
     })
     write(join(root, 'product.json'), JSON.stringify({ version: '0.1.0', upstreamVersion: '1.2.3', seep: { ...seep, knowledgeBaseArticles: -1 } }))
     expect(() => officialClientBuildEnvironment(root)).toThrow('article counts')
