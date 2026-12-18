@@ -54,7 +54,7 @@ fi
 
 head=$(git rev-parse HEAD)
 built=$(node -e '
-  const { readFileSync, readdirSync } = require("node:fs")
+  const { existsSync, readFileSync, readdirSync } = require("node:fs")
   const root = "apps/desktop/.desktop-build/packaging-runs"
   let runs = []
   try { runs = readdirSync(root).sort().reverse() } catch (error) { if (error.code !== "ENOENT") throw error }
@@ -63,33 +63,41 @@ built=$(node -e '
       const record = JSON.parse(readFileSync(`${root}/${run}/run.json`, "utf8"))
       const result = JSON.parse(readFileSync(`${root}/${run}/result.json`, "utf8"))
       if (result.success && record.target === "mac-arm64" && record.unsigned && !record.dirty) {
-        console.log(`${record.commit} ${record.version}`)
+        const dmg = existsSync(result.artifacts) ? readdirSync(result.artifacts).find(name => name.endsWith(".dmg")) : undefined
+        console.log(`${record.commit} ${record.version} ${dmg ? `${result.artifacts}/${dmg}` : ""}`)
         break
       }
     } catch (error) { if (error.code !== "ENOENT") throw error } // an interrupted run has no result.json
   }')
+read -r built_commit built_version built_dmg <<<"$built"
 installed=$([ -d "$APP" ] && plist_version "$APP" || echo none)
-if [ "$force" = 0 ] && [ "$built" = "$head $installed" ]; then
+if [ "$force" = 0 ] && [ "$built_commit" = "$head" ] && [ "$built_version" = "$installed" ]; then
   echo "Installed $installed was built from main-ext $head; nothing to rebuild (use --force to reinstall)"
 else
-  step "Install dependencies"
-  pnpm install --frozen-lockfile
+  if [ "$force" = 0 ] && [ "$built_commit" = "$head" ] && [ -f "$built_dmg" ]; then
+    dmg=$built_dmg
+    echo "Reusing $built_version already built from main-ext $head"
+  else
+    step "Install dependencies"
+    pnpm install --frozen-lockfile
 
-  step "Build the unsigned macOS arm64 package"
-  # The open-source Swift toolchain links with the first ld on PATH; another ld (for example Anaconda's) rejects its flags.
-  ld_shim=$(mktemp -d -t dshu-ld)
-  ln -s /usr/bin/ld "$ld_shim/ld"
-  log=$(mktemp -t dshu-package)
-  PATH=$ld_shim:$PATH DEVELOPER_DIR=$XCODE \
-    TOOLCHAINS=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$SWIFT_TOOLCHAIN/Info.plist") \
-    pnpm run package:desktop:mac:arm64:unsigned 2>&1 | tee "$log"
-  dmg=$(sed -n 's/^DMG: //p' "$log" | tail -1)
-  [ -f "$dmg" ] || die "packaging reported no DMG; see $log"
+    step "Build the unsigned macOS arm64 package"
+    # The open-source Swift toolchain links with the first ld on PATH; another ld (for example Anaconda's) rejects its flags.
+    ld_shim=$(mktemp -d -t dshu-ld)
+    ln -s /usr/bin/ld "$ld_shim/ld"
+    log=$(mktemp -t dshu-package)
+    PATH=$ld_shim:$PATH DEVELOPER_DIR=$XCODE \
+      TOOLCHAINS=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$SWIFT_TOOLCHAIN/Info.plist") \
+      pnpm run package:desktop:mac:arm64:unsigned 2>&1 | tee "$log"
+    dmg=$(sed -n 's/^DMG: //p' "$log" | tail -1)
+    [ -f "$dmg" ] || die "packaging reported no DMG; see $log"
+  fi
 
   if pgrep -f "$APP/Contents/MacOS/" >/dev/null; then
     step "Quit the running app"
     osascript -e 'quit app "DeepSeek Harness Uncensored"'
-    for _ in $(seq 60); do pgrep -f "$APP/Contents/MacOS/" >/dev/null || break; sleep 1; done
+    echo "If the app asks to confirm because tasks are running, answer it; waiting up to 10 minutes"
+    for _ in $(seq 600); do pgrep -f "$APP/Contents/MacOS/" >/dev/null || break; sleep 1; done
     if pgrep -f "$APP/Contents/MacOS/" >/dev/null; then die "the app is still running; quit it and rerun the script"; fi
   fi
 
