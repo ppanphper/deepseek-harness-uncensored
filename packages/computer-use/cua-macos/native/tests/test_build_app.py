@@ -206,6 +206,7 @@ class SigningOptionsTests(unittest.TestCase):
                 builder.main()
             self.assertEqual(len(run.call_args_list), 2)
             self.assertEqual(run.call_args_list[0].args[0][:3], ["/usr/bin/xcrun", "swift", "build"])
+            self.assertEqual(run.call_args_list[0].args[0][-2:], ["-Xlinker", "-weak-lswift_Concurrency"])
             self.assertEqual(publish.call_args.args[2], "-")
             self.assertEqual(publish.call_args.args[5:], (variant, None))
 

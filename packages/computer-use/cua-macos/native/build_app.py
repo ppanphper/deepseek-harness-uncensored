@@ -137,7 +137,9 @@ def main():
     output = args.output_directory or root / "bin" / f"darwin-{architecture}"
     subprocess.run(["/usr/bin/xcrun", "swift", "build", "--package-path", str(root),
                     "--scratch-path", str(scratch), "--configuration", "release",
-                    "--product", "dsh-cua-native", "--arch", args.arch], check=True)
+                    "--product", "dsh-cua-native", "--arch", args.arch,
+                    # The open-source Swift 6.3 toolchain strongly binds executor requirements absent from macOS 14 and 15.
+                    "-Xlinker", "-weak-lswift_Concurrency"], check=True)
     companion_output = scratch / "app-cast"
     subprocess.run(["node", str(root.parents[1] / "app-cast/native/build.mjs"), "--arch", architecture,
                     "--output-directory", str(companion_output.resolve())], check=True)
